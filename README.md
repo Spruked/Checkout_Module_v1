@@ -53,12 +53,20 @@ cp .env.example .env
 # Edit .env with your API keys
 ```
 
-4. Run the application:
+### Docker Deployment
+
+1. Build and run with Docker Compose:
 ```bash
-python -m uvicorn app:app --host 127.0.0.1 --port 8000
+docker-compose up --build
 ```
 
-5. Access admin dashboard at `http://127.0.0.1:8000/admin`
+2. Or build manually:
+```bash
+docker build -t checkout-module .
+docker run -p 8000:8000 -e DATABASE_URL=sqlite:///./checkout.db checkout-module
+```
+
+3. Access the application at `http://localhost:8000`
 
 ### Testing Alchemy Integration
 
